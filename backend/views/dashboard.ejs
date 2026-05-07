@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/css/dashboard.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <h2>Dashboard</h2>
+        <ul>
+          <li>
+            <button onclick="showProducts()" class="btn-main">Products</button>
+          </li>
+          <li>
+            <button onclick="showCategories()" class="btn-main">Categories</button></li>
+         
+          <li>
+            <button onclick="openOrders()" class="btn-main">Orders</button>
+          </li> 
+          <li>
+            <button onclick="logout()" class="btn-main">Logout</button>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main">
+        <!-- ================= PRODUCTS ================= -->
+        <section class="card" id="productsSection">
+          <div class="header">
+            <h3>Products</h3>
+            <button onclick="showAddForm()">+ Add</button>
+          </div>
+
+          <!-- FORM -->
+          <div id="productForm" style="display: none; margin: 10px 0">
+            <input id="name" placeholder="Product Name" />
+            <input id="price" placeholder="Price" />
+
+            <select id="category"></select>
+
+            <input id="image" placeholder="Image URL" />
+
+            <button onclick="submitProduct()">Save</button>
+            <!-- <button onclick="updateProduct()">Update</button> -->
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="productTable"></tbody>
+          </table>
+        </section>
+
+        <!-- ================= CATEGORIES ================= -->
+        <section class="card" id="categoriesSection">
+          <div class="header">
+            <h3>Categories</h3>
+            <button onclick="addCategory()">+ Add</button>
+          </div>
+
+          <table>
+            <tbody id="categoryTable"></tbody>
+          </table>
+        </section>
+<div class="order-card">      <section class="card" id="ordersSection" style="display: none">
+          <div id="ordersTable"></div>
+        </section></div>
+  
+      </main>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+    <script src="/js/main.js"></script>
+  </body>
+</html>

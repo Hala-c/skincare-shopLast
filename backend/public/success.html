@@ -1,0 +1,27 @@
+<h1>Payment Successful 🎉</h1>
+
+
+<script>
+  async function createOrder() {
+    const cart = JSON.parse(localStorage.getItem("glowup_cart") || "[]");
+
+    await fetch("http://localhost:5000/api/orders/checkout", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+      body: JSON.stringify({
+        items: cart.map(i => ({
+          productId: i.id,
+          qty: i.qty
+        })),
+        customerInfo: JSON.parse(localStorage.getItem("user"))
+      }),
+    });
+
+    localStorage.removeItem("glowup_cart");
+  }
+
+  createOrder();
+</script>
