@@ -2,7 +2,6 @@ const User = require("../models/User");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
-// REGISTER
 exports.register = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -44,11 +43,11 @@ exports.login = async (req, res) => {
       return res.status(400).json({ message: "Wrong password" });
     }
 
-    // 👇 create token
+    
     const token = jwt.sign(
       {
         id: user._id,
-        role: user.role, // 👈 لازم دي
+        role: user.role, 
       },
       "secretKey",
       { expiresIn: "7d" },

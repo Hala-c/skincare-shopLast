@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   document.addEventListener("DOMContentLoaded", () => {
   const username = localStorage.getItem("username");
+  const email = localStorage.getItem("email");
 
   const el = document.getElementById("userGreeting");
 
@@ -33,6 +34,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   function logout() {
   localStorage.removeItem("token");
   localStorage.removeItem("role");
+
   window.location.href = "/login.html";
 }
 

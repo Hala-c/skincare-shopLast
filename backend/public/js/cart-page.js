@@ -208,7 +208,7 @@ async function checkout() {
 }
 
 async function placeCashOrder() {
-  const user = JSON.parse(localStorage.getItem("user"));
+  const user = JSON.parse(localStorage.getItem("User"));
   const cart = getCart();
 
   const res = await fetch("http://localhost:5000/api/orders/checkout", {

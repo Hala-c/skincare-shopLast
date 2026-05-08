@@ -49,7 +49,7 @@ const createOrder = async (req, res) => {
       });
     }
 
-    // Discount
+
     let discount = 0;
     let appliedPromo = null;
 
@@ -64,7 +64,7 @@ const createOrder = async (req, res) => {
     const shipping = subtotal >= 50 ? 0 : 5.99;
     const total = subtotal - discount + shipping;
 
-    // Save order
+
     const order = await Order.create({
       user: req.user.id,
       items: orderItems,
@@ -94,7 +94,7 @@ const createOrder = async (req, res) => {
 // ─── GET /api/orders ──────────────────────────────────────────────────────────
 const getAllOrders = async (req, res) => {
   try {
-    const orders = await Order.find().sort({ createdAt: -1 });
+    const orders = await Order.find().populate("user").sort({ createdAt: -1 });
     res.json({ success: true, orders });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });

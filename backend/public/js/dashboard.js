@@ -243,7 +243,7 @@ async function deleteCategory(id) {
   }
 }
 
-//get all orders 
+
 async function getAllOrders() {
   try {
     const res = await fetch("/api/orders", {
@@ -275,7 +275,7 @@ function renderOrders(orders) {
         <p>Total: ${order.total}</p>
         <p>Status: ${order.status}</p>
         <p>Items: ${order.items.length}</p>
-        <p>Customer-Email: ${order.customerInfo.email}</p>
+        <p>Customer-Email: ${order.user?.email || order.customerInfo?.email}</p>
       </div>
     `;
   });

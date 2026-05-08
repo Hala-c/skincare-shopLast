@@ -65,39 +65,47 @@
 
     <script>
 
+document
+  .getElementById("registerForm")
+  .addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-function signupWithGoogle() {
-  window.location.href = "http://localhost:5000/auth/google";
-}
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
 
-      document
-        .getElementById("registerForm")
-        .addEventListener("submit", async (e) => {
-          e.preventDefault();
+    try {
+      const res = await fetch(
+        "http://localhost:5000/api/users/register",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ name, email, password }),
+        },
+      );
 
-          const name = document.getElementById("name").value;
-          const email = document.getElementById("email").value;
-          const password = document.getElementById("password").value;
+      const data = await res.json();
 
-          const res = await fetch(
-            "http://localhost:5000/api/users/register",
-            {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({ name, email, password }),
-            },
-          );
+      if (!res.ok) {
+        alert(data.message || "Registration failed");
+        return;
+      }
 
-          const data = await res.json();
-            localStorage.setItem("token", data.token);
-            localStorage.setItem("user", JSON.stringify(data.user));
-            localStorage.setItem("username", data.user.name);
-          alert(data.message);
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+      localStorage.setItem("username", data.user.name);
 
-          window.location.href = "login.html";
-        });
+      alert(data.message);
+
+      window.location.href = "login.html";
+
+    } catch (err) {
+      console.error(err);
+      alert("Something went wrong");
+    }
+  });
     </script>
   </body>
 </html>
